@@ -1,0 +1,303 @@
+<div class="max-w-7xl mx-auto px-4 py-8">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      📦 Product Management
+    </h1>
+    <div class="flex gap-3">
+      <!-- CSV Upload -->
+      <label class="flex items-center gap-2 bg-gray-100
+                    border border-gray-300 text-gray-700
+                    px-4 py-2.5 rounded-xl font-semibold
+                    text-sm cursor-pointer
+                    hover:bg-gray-200 transition-all">
+        📂 Upload CSV
+        <input type="file" accept=".csv"
+          class="hidden"
+          (change)="onFileSelected($event)">
+      </label>
+      <button *ngIf="selectedFile"
+        (click)="uploadCsv()"
+        class="bg-green-500 text-white px-4 py-2.5
+               rounded-xl font-semibold text-sm
+               hover:bg-green-700 transition-all">
+        ✅ Submit CSV
+      </button>
+      <button (click)="openAddForm()"
+        class="bg-red-500 text-white px-5 py-2.5
+               rounded-xl font-semibold
+               hover:bg-red-700 transition-all">
+        + Add Product
+      </button>
+    </div>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div *ngIf="showForm"
+    class="bg-white rounded-2xl shadow-lg p-6 mb-8
+           border-2 border-red-100">
+    <h2 class="text-xl font-bold text-gray-800 mb-6">
+      {{ isEditing ? '✏️ Edit Product' : '➕ Add New Product' }}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Product Name *
+        </label>
+        <input [(ngModel)]="form.name"
+          type="text"
+          placeholder="Enter product name"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Category *
+        </label>
+        <select [(ngModel)]="form.categoryId"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+          <option *ngFor="let cat of categories"
+            [value]="cat.categoryId">
+            {{ cat.name }}
+          </option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Description
+        </label>
+        <textarea [(ngModel)]="form.description"
+          rows="2"
+          placeholder="Product description"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+        </textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Price (₹) *
+        </label>
+        <input [(ngModel)]="form.price"
+          type="number"
+          placeholder="0"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Stock
+        </label>
+        <input [(ngModel)]="form.stock"
+          type="number"
+          placeholder="0"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Rating (0-5)
+        </label>
+        <input [(ngModel)]="form.rating"
+          type="number"
+          step="0.1"
+          min="0"
+          max="5"
+          placeholder="4.5"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold
+                      text-gray-700 mb-1">
+          Image URL
+        </label>
+        <input [(ngModel)]="form.imageUrl"
+          type="text"
+          placeholder="assets/products/sofa.png"
+          class="w-full border border-gray-300
+                 rounded-lg px-3 py-2.5 text-sm
+                 focus:outline-none
+                 focus:border-red-400">
+      </div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button (click)="saveProduct()"
+        class="bg-red-500 text-white px-6 py-2.5
+               rounded-xl font-semibold
+               hover:bg-red-700 transition-all">
+        {{ isEditing ? 'Update Product' : 'Add Product' }}
+      </button>
+      <button (click)="cancelForm()"
+        class="border-2 border-gray-300 text-gray-600
+               px-6 py-2.5 rounded-xl font-semibold
+               hover:border-red-500 hover:text-red-500
+               transition-all">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="bg-white rounded-xl p-4 shadow-sm
+                text-center border border-gray-100">
+      <p class="text-2xl font-bold text-blue-500">
+        {{ products.length }}
+      </p>
+      <p class="text-gray-500 text-sm">Total Products</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 shadow-sm
+                text-center border border-gray-100">
+      <p class="text-2xl font-bold text-green-500">
+        {{ products | json | slice:0:0 }}
+        {{ products.length > 0 ?
+          (products.reduce
+            ? products.reduce((s,p) => s + p.stock, 0)
+            : 0)
+          : 0 }}
+      </p>
+      <p class="text-gray-500 text-sm">Total Stock</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 shadow-sm
+                text-center border border-gray-100">
+      <p class="text-2xl font-bold text-yellow-500">
+        {{ products.filter ?
+           products.filter(p => p.stock < 10).length
+           : 0 }}
+      </p>
+      <p class="text-gray-500 text-sm">Low Stock Items</p>
+    </div>
+  </div>
+
+  <!-- Products Table -->
+  <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+    <table class="w-full">
+      <thead>
+        <tr class="bg-gray-50 border-b border-gray-200">
+          <th class="px-4 py-4 text-left text-xs
+                     font-bold text-gray-500 uppercase">
+            Product
+          </th>
+          <th class="px-4 py-4 text-left text-xs
+                     font-bold text-gray-500 uppercase">
+            Category
+          </th>
+          <th class="px-4 py-4 text-left text-xs
+                     font-bold text-gray-500 uppercase">
+            Price
+          </th>
+          <th class="px-4 py-4 text-left text-xs
+                     font-bold text-gray-500 uppercase">
+            Stock
+          </th>
+          <th class="px-4 py-4 text-left text-xs
+                     font-bold text-gray-500 uppercase">
+            Rating
+          </th>
+          <th class="px-4 py-4 text-left text-xs
+                     font-bold text-gray-500 uppercase">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products"
+          class="border-b border-gray-100
+                 hover:bg-gray-50 transition-colors">
+          <td class="px-4 py-4">
+            <div class="flex items-center gap-3">
+              <img [src]="getImageUrl(product.imageUrl)"
+                [alt]="product.name"
+                class="w-12 h-12 object-cover rounded-lg">
+              <div>
+                <p class="font-semibold text-gray-800
+                           text-sm">
+                  {{ product.name }}
+                </p>
+                <p class="text-gray-400 text-xs
+                           truncate max-w-xs">
+                  {{ product.description }}
+                </p>
+              </div>
+            </div>
+          </td>
+          <td class="px-4 py-4">
+            <span class="bg-blue-100 text-blue-600
+                         text-xs font-semibold px-2.5
+                         py-1 rounded-full">
+              {{ product.category?.name ||
+                 getCategoryName(product.categoryId) }}
+            </span>
+          </td>
+          <td class="px-4 py-4">
+            <span class="font-bold text-gray-800">
+              ₹{{ product.price | number }}
+            </span>
+          </td>
+          <td class="px-4 py-4">
+            <span [class]="product.stock < 10 ?
+              'text-red-500 font-bold' :
+              'text-green-500 font-bold'">
+              {{ product.stock }}
+            </span>
+            <span *ngIf="product.stock < 10"
+              class="ml-1 text-xs bg-red-100
+                     text-red-500 px-1.5 py-0.5
+                     rounded-full">
+              Low
+            </span>
+          </td>
+          <td class="px-4 py-4">
+            <span class="text-yellow-400">
+              ★
+            </span>
+            <span class="text-gray-700 font-medium
+                         text-sm">
+              {{ product.rating }}
+            </span>
+          </td>
+          <td class="px-4 py-4">
+            <div class="flex gap-2">
+              <button
+                (click)="openEditForm(product)"
+                class="bg-blue-50 text-blue-500 px-3
+                       py-1.5 rounded-lg text-sm
+                       font-semibold hover:bg-blue-500
+                       hover:text-white transition-all">
+                Edit
+              </button>
+              <button
+                (click)="deleteProduct(product.productId)"
+                class="bg-red-50 text-red-500 px-3
+                       py-1.5 rounded-lg text-sm
+                       font-semibold hover:bg-red-500
+                       hover:text-white transition-all">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

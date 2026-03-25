@@ -1,0 +1,35 @@
+
+
+.navbar{
+position:relative;
+display:flex;
+align-items:center;
+justify-content:flex-end;
+padding:15px 40px;
+background:#f5f7fb;
+border-bottom:1px solid #ddd;
+}
+
+.logo{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+font-size:30px;
+font-family:'Playfair Display', serif;
+font-weight:700;
+color:#ff5a3c;
+letter-spacing:1px;
+}
+
+.nav-links a{
+margin-left:25px;
+text-decoration:none;
+font-family:'Poppins', sans-serif;
+font-weight:500;
+color:#333;
+font-size:16px;
+}
+
+.nav-links a:hover{
+color:#ff5a3c;
+}

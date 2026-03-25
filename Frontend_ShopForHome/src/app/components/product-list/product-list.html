@@ -1,0 +1,178 @@
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <div class="flex flex-col md:flex-row gap-6">
+
+    <!-- Filter Sidebar -->
+    <div class="w-full md:w-64 flex-shrink-0">
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-4
+                   pb-3 border-b-2 border-red-500">
+          🔍 Filter Products
+        </h3>
+
+        <div class="mb-4">
+          <label class="block text-sm font-semibold
+                        text-gray-700 mb-1">Search</label>
+          <input type="text"
+            placeholder="Search products..."
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="applyFilters()"
+            class="w-full border border-gray-300
+                   rounded-lg px-3 py-2 text-sm
+                   focus:outline-none
+                   focus:border-red-400">
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-sm font-semibold
+                        text-gray-700 mb-1">Category</label>
+          <select [(ngModel)]="selectedCategory"
+            (change)="applyFilters()"
+            class="w-full border border-gray-300
+                   rounded-lg px-3 py-2 text-sm
+                   focus:outline-none
+                   focus:border-red-400">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories"
+              [value]="cat.categoryId">
+              {{ cat.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-sm font-semibold
+                        text-gray-700 mb-1">
+            Price Range
+          </label>
+          <input type="number"
+            placeholder="Min Price (₹)"
+            [(ngModel)]="minPrice"
+            class="w-full border border-gray-300
+                   rounded-lg px-3 py-2 text-sm mb-2
+                   focus:outline-none
+                   focus:border-red-400">
+          <input type="number"
+            placeholder="Max Price (₹)"
+            [(ngModel)]="maxPrice"
+            class="w-full border border-gray-300
+                   rounded-lg px-3 py-2 text-sm
+                   focus:outline-none
+                   focus:border-red-400">
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm font-semibold
+                        text-gray-700 mb-1">
+            Min Rating
+          </label>
+          <select [(ngModel)]="minRating"
+            class="w-full border border-gray-300
+                   rounded-lg px-3 py-2 text-sm
+                   focus:outline-none
+                   focus:border-red-400">
+            <option value="">Any Rating</option>
+            <option value="4">4★ and above</option>
+            <option value="3">3★ and above</option>
+            <option value="2">2★ and above</option>
+          </select>
+        </div>
+
+        <button (click)="applyFilters()"
+          class="w-full bg-red-500 text-white py-2.5
+                 rounded-xl font-semibold
+                 hover:bg-red-700 transition-all mb-2">
+          Apply Filters
+        </button>
+        <button (click)="clearFilters()"
+          class="w-full border-2 border-red-500
+                 text-red-500 py-2.5 rounded-xl
+                 font-semibold hover:bg-red-50
+                 transition-all">
+          Clear Filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="flex-1">
+      <div class="flex justify-between
+                  items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">
+          {{ getActiveCategory() }}
+          <span class="ml-2 bg-red-500 text-white
+                       text-sm px-3 py-1 rounded-full">
+            {{ products.length }}
+          </span>
+        </h2>
+        <button *ngIf="searchTerm || selectedCategory"
+          (click)="clearFilters()"
+          class="text-red-500 text-sm font-semibold
+                 hover:underline">
+          ← Show All
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2
+                  lg:grid-cols-3 gap-6">
+        <div *ngFor="let product of products"
+          class="bg-white rounded-2xl shadow-md
+                 overflow-hidden hover:-translate-y-2
+                 transition-all duration-300
+                 hover:shadow-xl relative">
+
+          <span *ngIf="product.stock < 10"
+            class="absolute top-3 left-3
+                   bg-yellow-400 text-yellow-900
+                   text-xs font-bold px-2.5 py-1
+                   rounded-full z-10">
+            Low Stock
+          </span>
+
+          <img [src]="getImageUrl(product.imageUrl)"
+            [alt]="product.name"
+            class="w-full h-52 object-cover"
+            (error)="product.imageUrl=''">
+
+          <div class="p-5">
+            <p class="text-gray-400 text-xs uppercase
+                      font-semibold tracking-wide">
+              {{ product.category?.name }}
+            </p>
+            <h3 class="font-bold text-gray-800
+                       text-base mt-1">
+              {{ product.name }}
+            </h3>
+            <p class="text-gray-500 text-sm mt-1 mb-2">
+              {{ product.description }}
+            </p>
+            <div class="text-yellow-400 text-sm mb-2">
+              {{ getStars(product.rating) }}
+              <span class="text-gray-400 text-xs">
+                ({{ product.rating }})
+              </span>
+            </div>
+            <p class="text-red-500 font-bold
+                      text-xl mb-4">
+              ₹{{ product.price | number }}
+            </p>
+            <button
+              class="w-full bg-red-500 text-white
+                     py-2.5 rounded-xl font-semibold
+                     hover:bg-red-700 transition-all mb-2"
+              (click)="addToCart(product)">
+              🛒 Add to Cart
+            </button>
+            <button
+              class="w-full border-2 border-red-500
+                     text-red-500 py-2.5 rounded-xl
+                     font-semibold hover:bg-red-500
+                     hover:text-white transition-all"
+              (click)="addToWishlist(product)">
+              ❤️ Wishlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

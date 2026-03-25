@@ -1,0 +1,271 @@
+<div class="max-w-7xl mx-auto px-4 py-10"
+  *ngIf="product">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-sm
+              text-gray-500 mb-8">
+    <a routerLink="/home"
+      class="hover:text-red-500 cursor-pointer">
+      Home
+    </a>
+    <span>›</span>
+    <a routerLink="/products"
+      class="hover:text-red-500 cursor-pointer">
+      Products
+    </a>
+    <span>›</span>
+    <span class="text-gray-800 font-medium">
+      {{ product.name }}
+    </span>
+  </div>
+
+  <!-- Main Product Section -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+    <!-- Left — Product Image -->
+    <div>
+      <div class="bg-gray-50 rounded-3xl overflow-hidden
+                  mb-4 shadow-sm">
+        <img [src]="activeImage"
+          [alt]="product.name"
+          class="w-full h-96 object-cover
+                 hover:scale-105 transition-transform
+                 duration-500">
+      </div>
+      <!-- Thumbnail Images -->
+      <div class="grid grid-cols-4 gap-3">
+        <div class="bg-gray-50 rounded-xl overflow-hidden
+                    cursor-pointer border-2 border-red-400">
+          <img [src]="activeImage"
+            [alt]="product.name"
+            class="w-full h-20 object-cover">
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — Product Info -->
+    <div>
+      <!-- Category Badge -->
+      <span class="bg-red-100 text-red-500 text-xs
+                   font-bold px-3 py-1 rounded-full
+                   uppercase tracking-wide">
+        {{ product.category?.name }}
+      </span>
+
+      <!-- Product Name -->
+      <h1 class="text-3xl font-bold text-gray-800
+                 mt-3 mb-2">
+        {{ product.name }}
+      </h1>
+
+      <!-- Rating -->
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-yellow-400 text-lg">
+          {{ getStars(product.rating) }}
+        </span>
+        <span class="text-gray-500 text-sm">
+          {{ product.rating }} out of 5
+        </span>
+      </div>
+
+      <!-- Price -->
+      <div class="mb-6">
+        <span class="text-4xl font-bold text-gray-900">
+          ₹{{ product.price | number }}
+        </span>
+        <span class="ml-3 text-green-500 text-sm
+                     font-semibold">
+          Free Delivery
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-6">
+        <h3 class="font-semibold text-gray-800 mb-2">
+          Description
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          {{ product.description }}
+        </p>
+      </div>
+
+      <!-- Stock Status -->
+      <div class="mb-6">
+        <span *ngIf="product.stock > 10"
+          class="text-green-500 font-semibold text-sm">
+          ✅ In Stock ({{ product.stock }} available)
+        </span>
+        <span *ngIf="product.stock <= 10 &&
+                     product.stock > 0"
+          class="text-orange-500 font-semibold text-sm">
+          ⚠️ Only {{ product.stock }} left in stock!
+        </span>
+        <span *ngIf="product.stock === 0"
+          class="text-red-500 font-semibold text-sm">
+          ❌ Out of Stock
+        </span>
+      </div>
+
+      <!-- Quantity -->
+      <div class="flex items-center gap-4 mb-6">
+        <span class="font-semibold text-gray-700">
+          Quantity:
+        </span>
+        <div class="flex items-center border-2
+                    border-gray-200 rounded-xl
+                    overflow-hidden">
+          <button
+            class="px-4 py-2 text-lg font-bold
+                   text-gray-600 hover:bg-gray-100
+                   transition-colors"
+            (click)="decreaseQty()">
+            −
+          </button>
+          <span class="px-5 py-2 font-bold
+                       text-gray-800 text-lg
+                       border-x-2 border-gray-200">
+            {{ quantity }}
+          </span>
+          <button
+            class="px-4 py-2 text-lg font-bold
+                   text-gray-600 hover:bg-gray-100
+                   transition-colors"
+            (click)="increaseQty()">
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-4 mb-8">
+        <button
+          class="flex-1 bg-red-500 text-white py-4
+                 rounded-xl font-bold text-base
+                 hover:bg-red-700 transition-all
+                 shadow-md"
+          (click)="addToCart()">
+          🛒 Add to Cart
+        </button>
+        <button
+          class="flex-1 border-2 border-red-500
+                 text-red-500 py-4 rounded-xl
+                 font-bold text-base
+                 hover:bg-red-500 hover:text-white
+                 transition-all"
+          (click)="addToWishlist()">
+          ❤️ Wishlist
+        </button>
+      </div>
+
+      <!-- Product Details Table -->
+      <div class="bg-gray-50 rounded-2xl p-5">
+        <h3 class="font-bold text-gray-800 mb-4">
+          Product Details
+        </h3>
+        <table class="w-full text-sm">
+          <tr class="border-b border-gray-200">
+            <td class="py-2.5 text-gray-500 font-medium
+                       w-1/2">
+              Category
+            </td>
+            <td class="py-2.5 text-gray-800 font-semibold">
+              {{ product.category?.name }}
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200">
+            <td class="py-2.5 text-gray-500 font-medium">
+              Rating
+            </td>
+            <td class="py-2.5 text-gray-800 font-semibold">
+              {{ product.rating }} / 5
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200">
+            <td class="py-2.5 text-gray-500 font-medium">
+              Stock
+            </td>
+            <td class="py-2.5 text-gray-800 font-semibold">
+              {{ product.stock }} units
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200">
+            <td class="py-2.5 text-gray-500 font-medium">
+              Delivery
+            </td>
+            <td class="py-2.5 text-green-500 font-semibold">
+              Free Delivery
+            </td>
+          </tr>
+          <tr>
+            <td class="py-2.5 text-gray-500 font-medium">
+              Returns
+            </td>
+            <td class="py-2.5 text-gray-800 font-semibold">
+              30 Day Easy Returns
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Buy Section -->
+  <div class="mt-12 grid grid-cols-2 md:grid-cols-4
+              gap-4">
+    <div class="bg-white border border-gray-100
+                rounded-2xl p-5 text-center
+                shadow-sm">
+      <div class="text-3xl mb-2">🚚</div>
+      <h4 class="font-bold text-gray-800 text-sm">
+        Free Delivery
+      </h4>
+      <p class="text-gray-500 text-xs mt-1">
+        On orders above ₹2000
+      </p>
+    </div>
+    <div class="bg-white border border-gray-100
+                rounded-2xl p-5 text-center
+                shadow-sm">
+      <div class="text-3xl mb-2">🔄</div>
+      <h4 class="font-bold text-gray-800 text-sm">
+        Easy Returns
+      </h4>
+      <p class="text-gray-500 text-xs mt-1">
+        30 day return policy
+      </p>
+    </div>
+    <div class="bg-white border border-gray-100
+                rounded-2xl p-5 text-center
+                shadow-sm">
+      <div class="text-3xl mb-2">🔒</div>
+      <h4 class="font-bold text-gray-800 text-sm">
+        Secure Payment
+      </h4>
+      <p class="text-gray-500 text-xs mt-1">
+        100% secure checkout
+      </p>
+    </div>
+    <div class="bg-white border border-gray-100
+                rounded-2xl p-5 text-center
+                shadow-sm">
+      <div class="text-3xl mb-2">💬</div>
+      <h4 class="font-bold text-gray-800 text-sm">
+        24/7 Support
+      </h4>
+      <p class="text-gray-500 text-xs mt-1">
+        Always here to help
+      </p>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="mt-10 text-center">
+    <button (click)="goBack()"
+      class="border-2 border-gray-300 text-gray-600
+             px-8 py-3 rounded-full font-semibold
+             hover:border-red-500 hover:text-red-500
+             transition-all">
+      ← Back to Products
+    </button>
+  </div>
+</div>

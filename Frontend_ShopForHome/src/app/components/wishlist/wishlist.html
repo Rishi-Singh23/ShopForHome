@@ -1,0 +1,58 @@
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold text-gray-800 mb-8">
+    ❤️ My Wishlist
+  </h1>
+
+  <!-- Empty -->
+  <div *ngIf="wishlistItems.length === 0"
+    class="text-center py-20">
+    <div class="text-6xl mb-4">❤️</div>
+    <h3 class="text-xl font-semibold text-gray-600 mb-4">
+      Your wishlist is empty
+    </h3>
+    <a routerLink="/products"
+      class="bg-red-500 text-white px-8 py-3
+             rounded-full font-semibold
+             hover:bg-red-700 transition-all
+             inline-block">
+      Browse Products
+    </a>
+  </div>
+
+  <!-- Items -->
+  <div *ngIf="wishlistItems.length > 0"
+    class="grid grid-cols-1 sm:grid-cols-2
+           md:grid-cols-3 gap-6">
+    <div *ngFor="let item of wishlistItems"
+      class="bg-white rounded-2xl shadow-md
+             overflow-hidden hover:-translate-y-1
+             transition-all duration-300">
+      <img [src]="getImageUrl(item.product?.imageUrl)"
+        [alt]="item.product?.name"
+        class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold text-gray-800 mb-1">
+          {{ item.product?.name }}
+        </h3>
+        <p class="text-red-500 font-bold text-lg mb-3">
+          ₹{{ item.product?.price | number }}
+        </p>
+        <button
+          class="w-full bg-red-500 text-white py-2.5
+                 rounded-xl font-semibold
+                 hover:bg-red-700 transition-all mb-2"
+          (click)="addToCart(item.product?.productId)">
+          🛒 Add to Cart
+        </button>
+        <button
+          class="w-full border-2 border-gray-300
+                 text-gray-500 py-2.5 rounded-xl
+                 font-semibold hover:border-red-500
+                 hover:text-red-500 transition-all"
+          (click)="removeFromWishlist(item.wishlistItemId)">
+          Remove
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

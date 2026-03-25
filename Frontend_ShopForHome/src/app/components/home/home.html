@@ -1,0 +1,415 @@
+<!-- Hero Section -->
+<section class="relative overflow-hidden"
+  style="min-height: 380px;">
+
+  <!-- Full background image -->
+  <div class="absolute inset-0">
+    <img src="assets/products/sofa.png"
+      alt="Hero Background"
+      class="w-full h-full object-cover object-center">
+    <!-- Gradient overlay left to right -->
+    <div class="absolute inset-0"
+      style="background: linear-gradient(
+        to right,
+        rgba(220, 38, 38, 0.95) 0%,
+        rgba(139, 92, 246, 0.85) 40%,
+        rgba(59, 130, 246, 0.5) 65%,
+        rgba(0,0,0,0.1) 100%
+      );">
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto
+              px-8 py-16 flex items-center"
+    style="min-height: 340px;">
+    <div class="max-w-xl">
+      <h1 class="text-5xl font-bold text-white
+                 mb-3 leading-tight"
+        style="text-shadow: 2px 2px 8px rgba(0,0,0,0.3);">
+        Welcome back,<br>
+        {{ userName }}! 
+      </h1>
+      <p class="text-lg text-white/90 mb-8"
+        style="text-shadow: 1px 1px 4px rgba(0,0,0,0.3);">
+        Discover beautiful home décor,
+        furniture and lighting
+      </p>
+      <a routerLink="/products"
+        class="inline-flex items-center gap-2
+               border-2 border-white/80 text-white
+               px-8 py-3.5 rounded-full
+               font-semibold text-base
+               hover:bg-white hover:text-red-500
+               transition-all duration-300 shadow-lg"
+        style="backdrop-filter: blur(4px);
+               background: rgba(255,255,255,0.15);">
+        Shop Now →
+      </a>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="absolute bottom-0 left-0 right-0
+              text-white text-center py-2.5
+              text-sm font-medium"
+    style="background: rgba(0,0,0,0.45);
+           backdrop-filter: blur(4px);">
+    🆕 <strong>New in Tables:</strong>
+    Ash Wood Collection
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    🏷️ 15% off Sofas
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    🚚 Free Delivery above ₹2000
+  </div>
+</section>
+
+<!-- Shop All Things Home -->
+<section class="py-14 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center
+               text-gray-800 mb-10">
+      Shop All Things Home
+    </h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+      <!-- Sofas -->
+      <div class="relative rounded-2xl overflow-hidden
+                  cursor-pointer group h-52"
+        (click)="browseProductType('sofa')">
+        <img src="assets/products/sofa.png"
+          alt="Sofas"
+          class="w-full h-full object-cover
+                 group-hover:scale-105
+                 transition-transform duration-500">
+        <div class="absolute inset-0
+                    bg-gradient-to-t
+                    from-black/60 to-transparent">
+        </div>
+        <span class="absolute bottom-4 left-0 right-0
+                     text-center text-white font-bold
+                     text-xl drop-shadow">
+          Sofas
+        </span>
+      </div>
+
+      <!-- Tables -->
+      <div class="relative rounded-2xl overflow-hidden
+                  cursor-pointer group h-52"
+        (click)="browseProductType('table')">
+        <img src="assets/products/table.png"
+          alt="Tables"
+          class="w-full h-full object-cover
+                 group-hover:scale-105
+                 transition-transform duration-500">
+        <div class="absolute inset-0
+                    bg-gradient-to-t
+                    from-black/60 to-transparent">
+        </div>
+        <span class="absolute bottom-4 left-0 right-0
+                     text-center text-white font-bold
+                     text-xl drop-shadow">
+          Tables
+        </span>
+      </div>
+
+      <!-- Chairs -->
+      <div class="relative rounded-2xl overflow-hidden
+                  cursor-pointer group h-52"
+        (click)="browseProductType('chair')">
+        <img src="assets/products/chair.png"
+          alt="Chairs"
+          class="w-full h-full object-cover
+                 group-hover:scale-105
+                 transition-transform duration-500">
+        <div class="absolute inset-0
+                    bg-gradient-to-t
+                    from-black/60 to-transparent">
+        </div>
+        <span class="absolute bottom-4 left-0 right-0
+                     text-center text-white font-bold
+                     text-xl drop-shadow">
+          Chairs
+        </span>
+      </div>
+
+      <!-- Lamps -->
+      <div class="relative rounded-2xl overflow-hidden
+                  cursor-pointer group h-52"
+        (click)="browseProductType('lamp')">
+        <img src="assets/products/lamp.png"
+          alt="Lamps"
+          class="w-full h-full object-cover
+                 group-hover:scale-105
+                 transition-transform duration-500">
+        <div class="absolute inset-0
+                    bg-gradient-to-t
+                    from-black/60 to-transparent">
+        </div>
+        <span class="absolute bottom-4 left-0 right-0
+                     text-center text-white font-bold
+                     text-xl drop-shadow">
+          Lamps
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-14 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800 mb-2">
+        Featured Products
+      </h2>
+      <p class="text-gray-500">
+        Handpicked products just for you
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2
+                md:grid-cols-4 gap-6">
+      <div *ngFor="let product of featuredProducts;
+                   let i = index"
+        class="bg-white rounded-2xl shadow-sm
+               overflow-hidden hover:-translate-y-1
+               transition-all duration-300
+               hover:shadow-lg cursor-pointer relative"
+        (click)="viewProduct(product.productId)">
+
+        <div *ngIf="i === 0"
+          class="absolute top-3 left-3 z-10
+                 bg-orange-400 text-white text-xs
+                 font-bold px-2.5 py-1 rounded-full">
+          Best Seller
+        </div>
+        <div *ngIf="i === 1 || i === 2"
+          class="absolute top-3 left-3 z-10
+                 bg-blue-500 text-white text-xs
+                 font-bold px-2.5 py-1 rounded-full">
+          New
+        </div>
+
+        <img [src]="getImageUrl(product.imageUrl)"
+          [alt]="product.name"
+          class="w-full h-52 object-cover">
+
+        <div class="p-4">
+          <p class="text-gray-400 text-xs uppercase
+                    font-semibold tracking-wide mb-1">
+            {{ product.category?.name }}
+          </p>
+          <h3 class="font-bold text-gray-800
+                     text-base mb-2">
+            {{ product.name }}
+          </h3>
+          <div class="text-yellow-400 text-sm mb-1">
+            {{ getStars(product.rating) }}
+            <span class="text-gray-400 text-xs">
+              ({{ product.rating }})
+            </span>
+          </div>
+          <p class="text-gray-800 font-bold
+                    text-xl mb-4">
+            ₹{{ product.price | number }}
+          </p>
+          <button
+            class="w-full border border-gray-300
+                   text-gray-700 py-2.5 rounded-lg
+                   font-medium text-sm
+                   hover:bg-gray-800 hover:text-white
+                   hover:border-gray-800
+                   transition-all">
+            Explore Product →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <a routerLink="/products"
+        class="bg-amber-600 text-white px-10 py-3.5
+               rounded-full font-bold text-base
+               hover:bg-amber-700 transition-all
+               inline-flex items-center gap-2">
+        Explore Products →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-14 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800">
+        Why Choose Us
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2
+                md:grid-cols-4 gap-6 text-center">
+      <div class="p-8 rounded-2xl border border-gray-100
+                  hover:shadow-md transition-shadow">
+        <div class="text-5xl mb-4">🚚</div>
+        <h4 class="font-bold text-gray-800 text-lg mb-2">
+          Free Delivery
+        </h4>
+        <p class="text-gray-500 text-sm">
+          Free shipping on orders above ₹2000
+        </p>
+      </div>
+      <div class="p-8 rounded-2xl border border-gray-100
+                  hover:shadow-md transition-shadow">
+        <div class="text-5xl mb-4">🔄</div>
+        <h4 class="font-bold text-gray-800 text-lg mb-2">
+          Easy Returns
+        </h4>
+        <p class="text-gray-500 text-sm">
+          30 day return policy
+        </p>
+      </div>
+      <div class="p-8 rounded-2xl border border-gray-100
+                  hover:shadow-md transition-shadow">
+        <div class="text-5xl mb-4">🔒</div>
+        <h4 class="font-bold text-gray-800 text-lg mb-2">
+          Secure Payment
+        </h4>
+        <p class="text-gray-500 text-sm">
+          100% secure transactions
+        </p>
+      </div>
+      <div class="p-8 rounded-2xl border border-gray-100
+                  hover:shadow-md transition-shadow">
+        <div class="text-5xl mb-4">💬</div>
+        <h4 class="font-bold text-gray-800 text-lg mb-2">
+          24/7 Support
+        </h4>
+        <p class="text-gray-500 text-sm">
+          Always here to help you
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white pt-14 pb-6">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4
+                gap-10 mb-10">
+
+      <div>
+        <h3 class="text-xl font-bold mb-2">
+          🏠 ShopForHome
+        </h3>
+        <p class="text-gray-400 text-sm
+                  leading-relaxed mb-4">
+          Your one stop destination for beautiful
+          home décor, furniture and lighting.
+        </p>
+        <div class="flex gap-3">
+          <span class="w-8 h-8 bg-gray-700 rounded-full
+                       flex items-center justify-center
+                       cursor-pointer hover:bg-red-500
+                       transition-colors text-sm">
+            f
+          </span>
+          <span class="w-8 h-8 bg-gray-700 rounded-full
+                       flex items-center justify-center
+                       cursor-pointer hover:bg-red-500
+                       transition-colors text-sm">
+            x
+          </span>
+          <span class="w-8 h-8 bg-gray-700 rounded-full
+                       flex items-center justify-center
+                       cursor-pointer hover:bg-red-500
+                       transition-colors text-sm">
+            in
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4 text-white">Shop</h4>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li>
+            <a routerLink="/products"
+              class="hover:text-white transition-colors">
+              All Products
+            </a>
+          </li>
+          <li>
+            <a (click)="browseProductType('sofa')"
+              class="hover:text-white transition-colors
+                     cursor-pointer">
+              Sofas
+            </a>
+          </li>
+          <li>
+            <a (click)="browseProductType('table')"
+              class="hover:text-white transition-colors
+                     cursor-pointer">
+              Tables
+            </a>
+          </li>
+          <li>
+            <a (click)="browseProductType('lamp')"
+              class="hover:text-white transition-colors
+                     cursor-pointer">
+              Lamps
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4 text-white">
+          Categories
+        </h4>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li *ngFor="let cat of categories">
+            <a (click)="browseCategory(cat.categoryId)"
+              class="hover:text-white transition-colors
+                     cursor-pointer">
+              {{ cat.name }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4 text-white">
+          Contact Us
+        </h4>
+        <div class="space-y-2 text-gray-400
+                    text-sm mb-4">
+          <p>📧 support&#64;shopforhome.com</p>
+          <p>📞 1800-223-4557</p>
+          <p>📍 Mumbai, Maharashtra, India</p>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <input type="email"
+            placeholder="Email address"
+            class="bg-gray-800 text-white text-sm
+                   px-3 py-2 rounded-lg flex-1
+                   focus:outline-none
+                   focus:ring-1 focus:ring-red-500
+                   placeholder-gray-500">
+          <button
+            class="bg-red-500 text-white px-3 py-2
+                   rounded-lg hover:bg-red-700
+                   transition-all text-sm">
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 pt-6
+                text-center text-gray-500 text-sm">
+      <p>© 2024 ShopForHome. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
